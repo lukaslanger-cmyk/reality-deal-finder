@@ -6,107 +6,70 @@
   <title>Reality Deal Finder</title>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
     :root {
-      --bg: #ffffff;
-      --bg-secondary: #f5f5f3;
-      --text: #1a1a1a;
-      --text-secondary: #6b6b6b;
-      --text-tertiary: #9b9b9b;
-      --border: rgba(0,0,0,0.1);
-      --border-strong: rgba(0,0,0,0.2);
-      --radius-md: 8px;
-      --radius-lg: 12px;
+      --bg: #ffffff; --bg-secondary: #f5f5f3;
+      --text: #1a1a1a; --text-secondary: #6b6b6b; --text-tertiary: #9b9b9b;
+      --border: rgba(0,0,0,0.1); --border-strong: rgba(0,0,0,0.2);
+      --radius-md: 8px; --radius-lg: 12px;
     }
-
     @media (prefers-color-scheme: dark) {
       :root {
-        --bg: #1a1a1a;
-        --bg-secondary: #2a2a2a;
-        --text: #f0f0f0;
-        --text-secondary: #a0a0a0;
-        --text-tertiary: #6b6b6b;
-        --border: rgba(255,255,255,0.1);
-        --border-strong: rgba(255,255,255,0.2);
+        --bg: #1a1a1a; --bg-secondary: #2a2a2a;
+        --text: #f0f0f0; --text-secondary: #a0a0a0; --text-tertiary: #6b6b6b;
+        --border: rgba(255,255,255,0.1); --border-strong: rgba(255,255,255,0.2);
       }
     }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: var(--bg-secondary);
-      color: var(--text);
-      min-height: 100vh;
-    }
-
-    .container { max-width: 900px; margin: 0 auto; padding: 2rem 1rem; }
-
-    .header { margin-bottom: 2rem; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: var(--bg-secondary); color: var(--text); min-height: 100vh; }
+    .container { max-width: 960px; margin: 0 auto; padding: 2rem 1rem; }
+    .header { margin-bottom: 1.5rem; }
     .header-top { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; flex-wrap: wrap; }
-    h1 { font-size: 24px; font-weight: 600; color: var(--text); }
+    h1 { font-size: 24px; font-weight: 600; }
     .live-badge { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; color: #27500A; background: #EAF3DE; padding: 3px 8px; border-radius: 20px; }
     .live-dot { width: 6px; height: 6px; border-radius: 50%; background: #639922; animation: pulse 2s infinite; }
-    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
     .subtitle { font-size: 14px; color: var(--text-secondary); }
-
-    .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 1.5rem; }
-    select {
-      font-size: 13px; padding: 6px 10px;
-      border: 0.5px solid var(--border-strong);
-      border-radius: var(--radius-md);
-      background: var(--bg); color: var(--text);
-      height: 32px; cursor: pointer;
-    }
-
-    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 1.5rem; }
-    @media (max-width: 600px) { .stats { grid-template-columns: repeat(2, 1fr); } }
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 1.5rem; align-items: center; }
+    select { font-size: 13px; padding: 6px 10px; border: 0.5px solid var(--border-strong); border-radius: var(--radius-md); background: var(--bg); color: var(--text); height: 32px; cursor: pointer; }
+    .score-filter { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-secondary); }
+    .score-filter input[type=range] { width: 100px; accent-color: #639922; }
+    .score-val { font-weight: 600; color: var(--text); min-width: 16px; }
+    .stats { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; margin-bottom: 1.5rem; }
+    @media(max-width:600px){ .stats { grid-template-columns: repeat(2,1fr); } }
     .stat { background: var(--bg); border-radius: var(--radius-md); padding: 12px 14px; border: 0.5px solid var(--border); }
     .stat-label { font-size: 12px; color: var(--text-secondary); margin-bottom: 4px; }
-    .stat-value { font-size: 22px; font-weight: 600; color: var(--text); }
-
+    .stat-value { font-size: 22px; font-weight: 600; }
     .property-list { display: flex; flex-direction: column; gap: 10px; }
-
-    .property-card {
-      background: var(--bg);
-      border: 0.5px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 1rem 1.25rem;
-      cursor: pointer;
-      transition: border-color 0.15s;
-    }
+    .property-card { background: var(--bg); border: 0.5px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; cursor: pointer; transition: border-color 0.15s; }
     .property-card:hover { border-color: var(--border-strong); }
-
+    .card-image { width: 100%; height: 200px; object-fit: cover; display: block; }
+    .card-body { padding: 1rem 1.25rem; }
     .card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
     .card-main { flex: 1; min-width: 0; }
-    .card-title { font-size: 15px; font-weight: 500; color: var(--text); margin-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .card-title { font-size: 15px; font-weight: 500; margin-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .card-meta { font-size: 13px; color: var(--text-secondary); }
     .card-right { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; flex-shrink: 0; }
-    .price { font-size: 15px; font-weight: 600; color: var(--text); white-space: nowrap; }
-
+    .price { font-size: 15px; font-weight: 600; white-space: nowrap; }
     .badge { font-size: 11px; font-weight: 500; padding: 3px 8px; border-radius: 20px; white-space: nowrap; }
     .badge-good { background: #EAF3DE; color: #27500A; }
     .badge-neutral { background: #FAEEDA; color: #633806; }
     .badge-bad { background: #FCEBEB; color: #791F1F; }
     .badge-default { background: var(--bg-secondary); color: var(--text-secondary); }
-
     .card-metrics { display: flex; gap: 16px; margin-top: 10px; padding-top: 10px; border-top: 0.5px solid var(--border); flex-wrap: wrap; }
     .metric { font-size: 12px; color: var(--text-secondary); }
     .metric span { color: var(--text); font-weight: 500; }
-
     .score-bar-wrap { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
     .score-bar-bg { flex: 1; height: 4px; background: var(--border); border-radius: 2px; }
-    .score-bar-fill { height: 4px; border-radius: 2px; transition: width 0.3s; }
+    .score-bar-fill { height: 4px; border-radius: 2px; }
     .hint { font-size: 11px; color: var(--text-tertiary); }
-
-    .expand { margin-top: 12px; padding-top: 12px; border-top: 0.5px solid var(--border); display: none; }
-    .expand.open { display: block; }
+    .expand { padding: 0 1.25rem; max-height: 0; overflow: hidden; transition: max-height 0.25s ease, padding 0.25s; }
+    .expand.open { max-height: 600px; padding: 0 1.25rem 1.25rem; }
     .why-block { margin-bottom: 10px; }
     .why-label { font-size: 11px; font-weight: 500; color: var(--text-tertiary); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 5px; }
-    .why-text { font-size: 13px; color: var(--text); line-height: 1.6; }
+    .why-text { font-size: 13px; line-height: 1.6; }
     .risk-text { font-size: 13px; color: #A32D2D; line-height: 1.6; }
-
+    .inzerat-link { display: inline-flex; align-items: center; gap: 6px; margin-top: 12px; font-size: 13px; font-weight: 500; color: #185FA5; text-decoration: none; padding: 6px 14px; border: 0.5px solid #185FA5; border-radius: var(--radius-md); }
+    .inzerat-link:hover { background: #E6F1FB; }
     .empty, .loading { text-align: center; padding: 3rem; color: var(--text-secondary); font-size: 14px; }
-    .error-msg { background: #FCEBEB; color: #791F1F; padding: 12px 16px; border-radius: var(--radius-md); font-size: 13px; margin-bottom: 1rem; }
-
     .footer { margin-top: 2rem; text-align: center; font-size: 12px; color: var(--text-tertiary); }
   </style>
 </head>
@@ -120,8 +83,6 @@
     <p class="subtitle" id="last-update">Načítám data...</p>
   </div>
 
-  <div id="error-container"></div>
-
   <div class="filters">
     <select id="filter-verdict">
       <option value="all">Všechna hodnocení</option>
@@ -130,6 +91,10 @@
       <option value="nezajímavé">Nezajímavé</option>
     </select>
     <select id="filter-city"><option value="all">Celá ČR</option></select>
+    <div class="score-filter">
+      Min. skóre: <input type="range" id="filter-score" min="0" max="10" value="0" step="1">
+      <span class="score-val" id="score-val">0</span>+
+    </div>
   </div>
 
   <div class="stats" id="stats">
@@ -150,7 +115,6 @@
 const SHEET_ID = "1mNQD6Xx7EsHxZnKOAQh-DyOG4MX5FPtoQyD4STylXE8";
 const SHEET_NAME = "List 1";
 const API_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent(SHEET_NAME)}`;
-
 let allData = [];
 
 async function loadData() {
@@ -159,14 +123,12 @@ async function loadData() {
     const text = await resp.text();
     const json = JSON.parse(text.substring(47).slice(0, -2));
     const rows = json.table.rows;
-
     if (!rows || rows.length === 0) {
-      document.getElementById("list").innerHTML = '<div class="empty">Tabulka je zatím prázdná. Workflow ještě neběželo.</div>';
+      document.getElementById("list").innerHTML = '<div class="empty">Tabulka je zatím prázdná.</div>';
       document.getElementById("last-update").textContent = "Čekám na první běh Make workflow...";
       renderStats([]);
       return;
     }
-
     allData = rows.map(row => ({
       hash_id: row.c[0]?.v || "",
       nazev: row.c[1]?.v || "",
@@ -177,16 +139,15 @@ async function loadData() {
       skore: parseFloat(row.c[6]?.v) || 0,
       why: row.c[7]?.v || "",
       rizika: row.c[8]?.v || "",
-      datum: row.c[9]?.v || ""
-    }));
-
+      datum: row.c[9]?.v || "",
+      obrazek_url: row.c[10]?.v || "",
+      inzerat_url: row.c[11]?.v || ""
+    })).reverse();
     populateCityFilter();
-    document.getElementById("last-update").textContent = `Aktualizováno: ${new Date().toLocaleString("cs")} · ${allData.length} nemovitostí v databázi`;
+    document.getElementById("last-update").textContent = `Aktualizováno: ${new Date().toLocaleString("cs")} · ${allData.length} nemovitostí`;
     update();
-
   } catch(e) {
-    document.getElementById("error-container").innerHTML = '<div class="error-msg">Nepodařilo se načíst data ze Sheets. Zkontroluj sdílení dokumentu.</div>';
-    document.getElementById("list").innerHTML = '<div class="empty">Chyba při načítání.</div>';
+    document.getElementById("list").innerHTML = '<div class="empty">Chyba při načítání. Zkontroluj sdílení Sheets.</div>';
     renderStats([]);
   }
 }
@@ -194,103 +155,104 @@ async function loadData() {
 function populateCityFilter() {
   const cities = [...new Set(allData.map(p => {
     const parts = p.lokalita.split(",");
-    return parts[parts.length - 1].trim();
+    return parts[parts.length-1].trim();
   }))].filter(Boolean).sort();
   const sel = document.getElementById("filter-city");
-  cities.forEach(c => {
-    const opt = document.createElement("option");
-    opt.value = c; opt.textContent = c;
-    sel.appendChild(opt);
-  });
+  cities.forEach(c => { const o = document.createElement("option"); o.value = c; o.textContent = c; sel.appendChild(o); });
 }
 
 function badgeClass(v) {
-  if (v === "zajímavé") return "badge-good";
-  if (v === "nejisté") return "badge-neutral";
-  if (v === "nezajímavé") return "badge-bad";
+  if (v==="zajímavé") return "badge-good";
+  if (v==="nejisté") return "badge-neutral";
+  if (v==="nezajímavé") return "badge-bad";
   return "badge-default";
 }
 function verdiktLabel(v) {
-  if (v === "zajímavé") return "Zajímavé";
-  if (v === "nejisté") return "Nejisté";
-  if (v === "nezajímavé") return "Nezajímavé";
+  if (v==="zajímavé") return "Zajímavé";
+  if (v==="nejisté") return "Nejisté";
+  if (v==="nezajímavé") return "Nezajímavé";
   return v || "—";
 }
 function scoreColor(v) {
-  if (v === "zajímavé") return "#639922";
-  if (v === "nejisté") return "#BA7517";
+  if (v==="zajímavé") return "#639922";
+  if (v==="nejisté") return "#BA7517";
   return "#A32D2D";
 }
 
 function renderStats(data) {
-  const good = data.filter(p => p.verdikt === "zajímavé").length;
-  const avgSkore = data.length ? Math.round(data.reduce((a, p) => a + p.skore, 0) / data.length) : 0;
-  const aukce = data.filter(p => String(p.is_auction).toLowerCase() === "true").length;
+  const good = data.filter(p=>p.verdikt==="zajímavé").length;
+  const avg = data.length ? Math.round(data.reduce((a,p)=>a+p.skore,0)/data.length) : 0;
+  const aukce = data.filter(p=>String(p.is_auction).toLowerCase()==="true").length;
   document.getElementById("stats").innerHTML = `
     <div class="stat"><div class="stat-label">Celkem</div><div class="stat-value">${data.length}</div></div>
     <div class="stat"><div class="stat-label">Zajímavých</div><div class="stat-value">${good}</div></div>
-    <div class="stat"><div class="stat-label">Průměrné skóre</div><div class="stat-value">${avgSkore}/10</div></div>
+    <div class="stat"><div class="stat-label">Průměrné skóre</div><div class="stat-value">${avg}/10</div></div>
     <div class="stat"><div class="stat-label">Aukce</div><div class="stat-value">${aukce}</div></div>`;
 }
 
 function renderList(data) {
   const el = document.getElementById("list");
   if (!data.length) { el.innerHTML = '<div class="empty">Žádné nemovitosti neodpovídají filtrům.</div>'; return; }
-  el.innerHTML = data.map((p, i) => {
-    const barWidth = Math.round((p.skore / 10) * 100);
-    const cenaFormatted = p.cena ? parseInt(p.cena).toLocaleString("cs") + " Kč" : "—";
-    return `<div class="property-card" onclick="toggleDetail('card-${i}')">
-      <div class="card-top">
-        <div class="card-main">
-          <div class="card-title">${p.nazev || "—"}</div>
-          <div class="card-meta">${p.lokalita || "—"}</div>
+  el.innerHTML = data.map((p,i) => {
+    const bar = Math.round((p.skore/10)*100);
+    const cena = p.cena ? parseInt(p.cena).toLocaleString("cs")+" Kč" : "—";
+    const img = p.obrazek_url ? `<img class="card-image" src="${p.obrazek_url}" alt="${p.nazev}" loading="lazy" onerror="this.style.display='none'">` : '';
+    const link = p.inzerat_url ? `<a class="inzerat-link" href="${p.inzerat_url}" target="_blank" onclick="event.stopPropagation()">Zobrazit inzerát →</a>` : '';
+    const datum = p.datum ? new Date(p.datum).toLocaleDateString("cs") : "";
+    return `<div class="property-card" onclick="toggleDetail('c${i}')">
+      ${img}
+      <div class="card-body">
+        <div class="card-top">
+          <div class="card-main">
+            <div class="card-title">${p.nazev||"—"}</div>
+            <div class="card-meta">${p.lokalita||"—"}</div>
+          </div>
+          <div class="card-right">
+            <div class="price">${cena}</div>
+            <span class="badge ${badgeClass(p.verdikt)}">${verdiktLabel(p.verdikt)}</span>
+          </div>
         </div>
-        <div class="card-right">
-          <div class="price">${cenaFormatted}</div>
-          <span class="badge ${badgeClass(p.verdikt)}">${verdiktLabel(p.verdikt)}</span>
+        <div class="card-metrics">
+          <div class="metric">Skóre <span>${p.skore}/10</span></div>
+          ${String(p.is_auction).toLowerCase()==="true"?'<div class="metric"><span style="color:#3C3489">Aukce</span></div>':''}
+          ${datum?`<div class="metric">Přidáno <span>${datum}</span></div>`:''}
+        </div>
+        <div class="score-bar-wrap">
+          <div class="score-bar-bg"><div class="score-bar-fill" style="width:${bar}%;background:${scoreColor(p.verdikt)};"></div></div>
+          <span class="hint">detail ↓</span>
         </div>
       </div>
-      <div class="card-metrics">
-        <div class="metric">Skóre <span>${p.skore}/10</span></div>
-        ${String(p.is_auction).toLowerCase() === "true" ? '<div class="metric"><span style="color:#3C3489">Aukce</span></div>' : ''}
-        ${p.datum ? `<div class="metric">Přidáno <span>${p.datum}</span></div>` : ''}
-      </div>
-      <div class="score-bar-wrap">
-        <div class="score-bar-bg"><div class="score-bar-fill" style="width:${barWidth}%;background:${scoreColor(p.verdikt)};"></div></div>
-        <span class="hint">detail ↓</span>
-      </div>
-      <div class="expand" id="card-${i}">
-        ${p.why ? `<div class="why-block"><div class="why-label">Proč</div><div class="why-text">${p.why}</div></div>` : ''}
-        ${p.rizika ? `<div class="why-block"><div class="why-label">Rizika</div><div class="risk-text">${p.rizika}</div></div>` : ''}
-        ${p.hash_id ? `<div style="font-size:11px;color:var(--text-tertiary);margin-top:8px;">ID: ${p.hash_id}</div>` : ''}
+      <div class="expand" id="c${i}">
+        ${p.why?`<div class="why-block"><div class="why-label">Proč</div><div class="why-text">${p.why}</div></div>`:''}
+        ${p.rizika?`<div class="why-block"><div class="why-label">Rizika</div><div class="risk-text">${p.rizika}</div></div>`:''}
+        ${link}
+        ${p.hash_id?`<div style="font-size:11px;color:var(--text-tertiary);margin-top:10px;">ID: ${p.hash_id}</div>`:''}
       </div>
     </div>`;
   }).join("");
 }
 
-function toggleDetail(id) {
-  document.getElementById(id).classList.toggle("open");
-}
+function toggleDetail(id) { document.getElementById(id).classList.toggle("open"); }
 
 function getFiltered() {
   const verdict = document.getElementById("filter-verdict").value;
   const city = document.getElementById("filter-city").value;
+  const minScore = parseInt(document.getElementById("filter-score").value)||0;
   return allData.filter(p => {
-    if (verdict !== "all" && p.verdikt !== verdict) return false;
-    if (city !== "all" && !p.lokalita.includes(city)) return false;
+    if (verdict!=="all" && p.verdikt!==verdict) return false;
+    if (city!=="all" && !p.lokalita.includes(city)) return false;
+    if (p.skore < minScore) return false;
     return true;
   });
 }
 
-function update() {
-  const filtered = getFiltered();
-  renderStats(filtered);
-  renderList(filtered);
-}
+function update() { const f=getFiltered(); renderStats(f); renderList(f); }
 
-["filter-verdict", "filter-city"].forEach(id => {
-  document.getElementById(id).addEventListener("change", update);
+document.getElementById("filter-score").addEventListener("input", function(){
+  document.getElementById("score-val").textContent = this.value;
+  update();
 });
+["filter-verdict","filter-city"].forEach(id => document.getElementById(id).addEventListener("change", update));
 
 loadData();
 </script>
